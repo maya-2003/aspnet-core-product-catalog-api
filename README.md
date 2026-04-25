@@ -1,59 +1,51 @@
 # ASP.NET Core Product Catalog API
 
+A layered ASP.NET Core Web API for an e-commerce product catalog inspired by Talabat-style applications.  
+The project focuses on building a structured backend with separated layers for API presentation, business logic, shared DTOs, and data persistence.
+
 ## Overview
-A RESTful Product Catalog API built using ASP.NET Core Web API.  
-The project is designed as a Talabat-style backend service for managing and retrieving product data, using a layered architecture to separate business logic, data access, and API presentation.
 
-The application demonstrates clean backend development practices including services, repositories, data models, DTOs, and Entity Framework-based persistence.
+This API provides the foundation for an e-commerce backend that handles product-related operations and prepares the structure for wider features such as baskets, orders, and user identity.
 
----
+The project is organized using a layered architecture to keep responsibilities separated and make the codebase easier to maintain, test, and extend.
 
 ## Features
-- Retrieve product catalog data through RESTful API endpoints
-- Manage product-related data using structured models and services
-- Apply layered architecture for better maintainability
-- Use repository and service patterns to separate responsibilities
-- Handle database operations using Entity Framework Core
-- Organize shared resources, infrastructure, and core business logic clearly
 
----
-
-## Architecture
-The project follows a layered architecture:
-
-- **API Layer**
-  - Handles HTTP requests and responses
-  - Contains controllers and API routing
-
-- **Core Layer**
-  - Contains domain entities, interfaces, and core business logic
-
-- **Infrastructure Layer**
-  - Handles database access, repositories, and persistence logic
-
-- **Shared Layer**
-  - Contains shared DTOs, helpers, and reusable components
-
-This structure helps keep the application scalable, maintainable, and easier to extend.
-
----
+- Product API endpoints for basic product operations
+- Layered project structure with Core, Infrastructure, Shared, and API layers
+- DTO organization for products, baskets, orders, and identity
+- Repository and service-based architecture
+- Entity Framework Core integration
+- Database seeding on application startup
+- Swagger documentation for testing API endpoints
+- CORS configuration for frontend integration
+- Custom exception middleware for centralized error handling
+- Static file support for serving product images
 
 ## Tech Stack
+
 - ASP.NET Core Web API
 - C#
 - Entity Framework Core
 - SQL Server
+- Swagger / Swashbuckle
 - LINQ
 - Repository Pattern
 - Service Layer
 
----
-
 ## Project Structure
+
 ```text
-TalabatDemo
+aspnet-core-product-catalog-api
 │
-├── Core              # Domain entities, interfaces, and business rules
-├── Infrastructure    # Data access, repositories, and database context
-├── Shared            # DTOs and shared resources
-└── TalabatDemo       # API layer, controllers, and application entry point
+├── Core
+│   └── Domain contracts, entities, and core business definitions
+│
+├── Infrastructure
+│   └── Database context, repositories, persistence, and data access logic
+│
+├── Shared
+│   └── DTOs for products, baskets, orders, and identity
+│
+└── TalabatDemo
+    └── API layer, controllers, middleware, configuration, and application startup
